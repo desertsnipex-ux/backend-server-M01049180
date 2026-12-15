@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" rx="12" fill="#c2410c"/>
+  <rect x="125" y="42" width="70" height="52" rx="10" fill="#ffffff"/>
+  <circle cx="145" cy="65" r="7" fill="#c2410c"/>
+  <circle cx="175" cy="65" r="7" fill="#c2410c"/>
+  <rect x="142" y="80" width="36" height="6" rx="3" fill="#c2410c"/>
+  <text x="160" y="136" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffedd5" text-anchor="middle">ROBOTICS</text>
+</svg>
