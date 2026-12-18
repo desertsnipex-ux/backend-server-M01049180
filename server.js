@@ -3,10 +3,10 @@ var cors = require("cors");
 var path = require("path");
 require("dotenv").config({ path: "./config.env" });
 
-// Native MongoDB Node.js driver (Mongoose is not used, as required by the coursework brief)
+// Native MongoDB Node.js driver 
 const { MongoClient, ObjectId } = require("mongodb");
 
-// Build MongoDB Atlas connection string from environment variables
+
 const uri =
     process.env.MONGODB_PREFIX +
     process.env.MONGODB_USERNAME +
@@ -20,31 +20,26 @@ let db;
 
 var app = express();
 
-// Enable Cross-Origin Resource Sharing so GitHub Pages / localhost Front-End can call this API
+
 app.use(cors());
 
-// Parse incoming JSON request bodies
 app.use(express.json());
 
-// ---------------------------------------------------------------------------
-// 1. LOGGER MIDDLEWARE (outputs every incoming request to the server console)
-// ---------------------------------------------------------------------------
+
 app.use(function (request, response, next) {
     const timestamp = new Date().toISOString();
     console.log(`[${timestamp}] In comes a ${request.method} request to: ${request.url}`);
     next();
 });
 
-// ---------------------------------------------------------------------------
-// 2. STATIC FILE MIDDLEWARE (serves lesson images or returns 404 message)
-// ---------------------------------------------------------------------------
+
 var publicPath = path.resolve(__dirname, "staticFiles");
 app.use("/images", express.static(publicPath));
 app.use("/images", function (request, response) {
     response.status(404).send("Image not found!");
 });
 
-// Helper: attach teacher firstName and lastName to each lesson object
+
 async function attachTeachers(lessons) {
     const teacherCollection = db.collection("teacher");
     const teachers = await teacherCollection.find({}).toArray();
@@ -64,16 +59,14 @@ async function attachTeachers(lessons) {
     });
 }
 
-// Helper: escape special characters for safe RegExp search
+
 function escapeRegex(text) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// ---------------------------------------------------------------------------
-// 3. CORE REST API ROUTES
-// ---------------------------------------------------------------------------
 
-// Health-check root route
+
+
 app.get("/", function (request, response) {
     response.json({
         status: "running",
@@ -81,7 +74,7 @@ app.get("/", function (request, response) {
     });
 });
 
-// GET /lessons -> returns all lessons from MongoDB as JSON
+
 app.get("/lessons", async function (request, response) {
     try {
         const collection = db.collection("lesson");
@@ -124,7 +117,7 @@ app.post("/orders", async function (request, response) {
     }
 });
 
-// PUT /lessons/:id -> updates any attribute(s) of a lesson in the "lesson" collection
+
 app.put("/lessons/:id", async function (request, response) {
     try {
         const lessonId = request.params.id;
@@ -158,12 +151,7 @@ app.put("/lessons/:id", async function (request, response) {
     }
 });
 
-// ---------------------------------------------------------------------------
-// 4. CHALLENGE TASK ROUTES
-// ---------------------------------------------------------------------------
 
-// [Challenge] Search Functionality: GET /search?q=...
-// Searches across topic, location, price, space, and teacher name on the Back-End
 app.get("/search", async function (request, response) {
     try {
         const q = (request.query.q || "").trim();
@@ -226,7 +214,7 @@ app.get("/search", async function (request, response) {
     }
 });
 
-// [Challenge] Teachers: GET /teachers -> returns all teachers
+
 app.get("/teachers", async function (request, response) {
     try {
         const collection = db.collection("teacher");
@@ -238,7 +226,7 @@ app.get("/teachers", async function (request, response) {
     }
 });
 
-// [Challenge] Teachers: GET /teachers/:id/lessons -> returns all lessons taught by that teacher
+
 app.get("/teachers/:id/lessons", async function (request, response) {
     try {
         const teacherId = request.params.id;
@@ -258,7 +246,7 @@ app.get("/teachers/:id/lessons", async function (request, response) {
     }
 });
 
-// [Challenge] Enrolment: GET /enrolment/:lessonid -> returns total spaces purchased for a lesson
+
 app.get("/enrolment/:lessonid", async function (request, response) {
     try {
         const lessonId = request.params.lessonid;
@@ -305,12 +293,11 @@ app.get("/enrolment/:lessonid", async function (request, response) {
     }
 });
 
-// Default 404 handler for any unrecognised routes
 app.use(function (request, response) {
     response.status(404).send("Page not found!");
 });
 
-// Dynamic port for Render.com or localhost:3000
+
 const port = process.env.PORT || 3000;
 
 async function startServer() {
